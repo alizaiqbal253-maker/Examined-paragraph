@@ -1,0 +1,168 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+    body{
+    font-family: fantasy;
+    background: linear-gradient(to left,lightblue,pink,rgb(247, 184, 247),rgb(241, 163, 163),
+    pink,plum,lightblue
+    );
+
+    ::selection{
+    background-color: red;
+    color:whitesmoke
+    }
+    }
+    #center{
+    text-align: center;
+    }
+    #desi{
+    font-size: 37px;
+    color: whitesmoke;
+    text-shadow: 10px 10px 20px rgb(230, 82, 185);
+    }
+    #content{
+    border: 5px double whitesmoke;
+    height: 290px;
+    box-shadow: 13px 13px 24px brown;
+    width: 600px;
+    border-radius: 20px;
+    background-color: rgba(255, 250, 250, 0.555);
+    padding: 20px;
+    outline: 0;
+    font-size: 18px;
+    color: gray;
+    }
+    #content:hover{
+    box-shadow: 0px 0px 40px rgb(182, 9, 182);
+    border: 13px double plum;
+    }
+    button{
+    cursor:pointer;
+    background:linear-gradient(to right,rgb(112, 112, 241),
+    rgb(236, 100, 236),rgb(112, 112, 241),rgb(236, 100, 236));
+    border: 3px dotted rgb(228, 81, 228);
+    border-radius: 20px;
+    padding: 6px;
+    width: 200px;
+    color: whitesmoke;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+    }
+    button:hover{
+    box-shadow: 10px 10px 24px purple;
+    transform: scale(1.1);
+    }
+    </style> 
+    </head>
+    <body>
+    <div id="center">
+    <div>
+    <p id="desi">Examined the Paragraph</p>
+
+    <textarea name="" id="content"></textarea><br><br>
+
+    <p id="fill"></p>
+
+    <button onclick="find()">Examined</button>
+    </div>
+    </div>
+    <script>
+    let find=()=>{
+    let content=document.getElementById('content').value;
+    let fill=document.getElementById('fill');
+    let arr=content.split(""); //all characters
+    let char=0
+    empty=0
+
+    fill.innerHTML=""
+    for(i=0;i<content.length;i++){
+    if(arr[i]==" "){
+    let char;
+    }
+    else{
+    char+=1;
+    }
+    }
+    fill.innerHTML+=`There are ${char} characters in this sentences<br> `
+
+    char=0
+    word=content.trim().split(/\s+/); //aliza iqbal=2-1=1
+
+    for(i=0;i<word.length;i++){//trim array ke start see aur last se gap nikalta hain
+    char+=1;
+    }
+
+    fill.innerHTML+=`There are ${char} words in this sentences<br>`
+
+    char=0
+    for(i=0;i<arr.length;i++){
+    if(arr[i]=="a"||arr[i]=="e"||arr[i]=="i"||arr[i]=="o"||arr[i]=="u"){
+    char+=1
+    }
+    else{
+    let char;
+    }
+    }
+    fill.innerHTML+=`There are ${char} vowels in this sentences<br>`
+    char=0
+
+    for(i=0;i<arr.length;i++){
+    if(arr[i]!="a" && arr[i]!="e" && arr[i]!="i" && arr[i]!="o" && arr[i]!="u" && arr[i]>"a"&& arr[i]<="z"){
+    char+=1
+    }
+    else{
+    let char;
+    }
+    }
+    fill.innerHTML+=`There are ${char} consonants in this sentences<br>`
+    }
+
+    </script>
+    </body>
+    </html>
+
+    <!-- //split ka matlab ha ke jese 
+    //agr me likho split(" ") to is ka matlab ha ke sentences
+    //me jaha jaha spce agyega to wo waha waha sai cake kitrah cut
+    //lagye ga aur split ka ik rule he ke agr cut lagana ke baad iss kuch
+    //bhi aoni agaye peeche nahi mila to wooo  usse empty string treat karta
+    //ahin is lia  -->
+
+    <!-- 4230186737924. -->
+    <!-- 
+    Bilkul, isay aur गहराई (depth) se samajhte hain. /\s+/ koi aam lafz nahi hai, balkay ye Regular Expressions (Regex) ki zaban hai. Is ke har ek hisse ka apna ek maqsad hai.
+
+    Isko teen (3) hisson mein tortay hain:
+
+    1. Forward Slashes / ... /
+    Jaise aap kisi string ko likhne ke liye quotes "" istemal karte hain, waise hi JavaScript mein Regular Expression likhne ke liye / / ka istemal hota hai.
+
+    Ye JavaScript ko batata hai: "Bhai, is ke andar jo kuch bhi hai, usay ek 'formula' ya 'pattern' ki tarah samjho, saadha text mat samjho."
+
+    2. Backslash aur s \s
+    Regex mein \ (backslash) ka matlab hota hai ke aage wala character "Special" hai.
+
+    s ka matlab hai Space.
+
+    Lekin ye sirf keyboard ki badi wali space bar nahi hai. Is mein ye sab shamil hain:
+
+    Space (Jo hum words ke beech dete hain)
+
+    Tab (Jo bada gap hota hai)
+
+    Newline/Enter (Jab hum agli line par jate hain)
+
+    To \s ka matlab hua: "Koi bhi khali jagah dhoondo."
+
+    3. Plus ka nishan +
+    Ye sab se zaroori hissa hai! Isay Regex mein Quantifier kehte hain.
+
+    Iska matlab hai: "Ek ya ek se zyada baar" (One or more times).
+
+    Jab hum \s ke sath + lagate hain (\s+), to hum keh rahe hain: "Agar ek space hai to bhi theek, aur agar 10 spaces ek sath chipki hui hain, to un pure 10 ke jhunnd (group) ko ek hi unit samjho. -->
